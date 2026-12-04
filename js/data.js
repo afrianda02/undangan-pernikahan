@@ -18,6 +18,12 @@ window.WEDDING = {
     { bank: "Mandiri", number: "0987654321", name: "Ketrin Yoan Tamara" },
   ],
   music: "assets/music/a-thousand-years.mp3", // letakkan file audio di sini
+  // RSVP (Google Form). Ganti dengan URL form kamu (mode embedded).
+  rsvpFormUrl: "", // contoh: "https://docs.google.com/forms/d/e/XXXX/viewform?embedded=true"
+  // (Opsional) SheetDB API URL untuk menampilkan ucapan dari Google Sheet. Kosongkan jika tidak dipakai.
+  rsvpApiUrl: "",
+  // (Opsional) path gambar QRIS
+  qrisImage: "",
 };
 
 // Ambil nama tamu dari query param ?to=

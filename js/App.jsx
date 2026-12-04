@@ -43,13 +43,9 @@ function App() {
   return (
     <div ref={containerRef} className="snap-container">
       {D.music && <audio ref={audioRef} src={D.music} loop />}
-      <nav className="dots-nav" aria-label="navigasi section">
-        {sections.map((s, i) => (
-          <button key={s} className={"dot " + (active === i ? "active" : "")} onClick={() => scrollTo(i)} aria-label={s}></button>
-        ))}
-      </nav>
+      {/* dots-nav dihapus: slide cukup discroll */}
       <div className="snap-section reveal"><Hero onStart={handleStart} /></div>
-      <div className="snap-section reveal"><Couple /></div>
+      <Couple />
       <div className="snap-section reveal"><Event /></div>
       <div className="snap-section reveal"><Location /></div>
       <div className="snap-section reveal"><Gallery started={started} /></div>
