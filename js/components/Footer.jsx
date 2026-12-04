@@ -70,9 +70,8 @@ function Gift() {
   const D = window.WEDDING;
   const copy = (num) => { navigator.clipboard.writeText(num); alert("Nomor rekening disalin"); };
   return (
-    <section className="py-16 px-6 bg-pink-100 text-center relative overflow-hidden">
-      <div className="watermark gunungan-center absolute inset-0"></div>
-      <div className="watermark itik-sides absolute inset-0"></div>
+    <section className="py-16 px-6 text-center relative overflow-hidden">
+      <Watermark />
       <div className="relative z-10">
       <h2 className="font-serif text-3xl mb-6 text-pink-700">Amplop Digital</h2>
       <div className="max-w-3xl mx-auto grid md:grid-cols-2 gap-4">

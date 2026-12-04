@@ -13,7 +13,8 @@ function Gift() {
   };
 
   return (
-    <section id="gift" className="py-16 px-6 bg-white relative overflow-hidden">
+    <section id="gift" className="py-16 px-6 relative overflow-hidden">
+      <Watermark />
       <div className="relative z-10 max-w-4xl mx-auto text-center">
         <h2 className="font-serif text-3xl mb-6 text-pink-700">Wedding Gift</h2>
         <p className="text-stone-600 mb-8">

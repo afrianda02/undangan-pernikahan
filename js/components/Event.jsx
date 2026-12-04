@@ -20,9 +20,8 @@ function Event() {
   );
 
   return (
-    <section id="acara" className="py-16 px-6 bg-pink-50 relative overflow-hidden">
-      <div className="watermark gunungan-center absolute inset-0"></div>
-      <div className="watermark itik-sides absolute inset-0"></div>
+    <section id="acara" className="py-16 px-6 relative overflow-hidden">
+      <Watermark />
       <div className="relative z-10 max-w-6xl mx-auto text-center">
         <h2 className="font-serif text-3xl mb-6 text-pink-700">Acara</h2>
         <div className="flex justify-center gap-3 mb-10">
@@ -31,7 +30,7 @@ function Event() {
           <Item label="Menit" val={mins} />
           <Item label="Detik" val={secs} />
         </div>
-        <div className="grid md:grid-cols-2 gap-6">
+        <div className="grid grid-cols-1 gap-4 md:gap-6 max-w-md mx-auto md:max-w-xl">
           <div className="bg-white rounded-xl p-6 shadow">
             <h3 className="font-serif text-xl mb-2">Akad Nikah</h3>
             <p className="text-stone-600">{D.dateLabel}</p>

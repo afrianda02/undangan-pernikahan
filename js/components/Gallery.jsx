@@ -4,7 +4,8 @@ function Gallery({ started }) {
   const [active, setActive] = React.useState(null);
 
   return (
-    <section id="galeri" className="py-16 px-6 bg-pink-50 relative overflow-hidden">
+    <section id="galeri" className="py-16 px-6 relative overflow-hidden">
+      <Watermark />
       <div className="relative z-10 max-w-5xl mx-auto text-center">
         <h2 className="font-serif text-3xl mb-6 text-pink-700">Galeri</h2>
         <div className="grid grid-cols-2 md:grid-cols-4 gap-3">

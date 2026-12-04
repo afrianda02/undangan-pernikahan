@@ -4,7 +4,8 @@ function Location() {
   const embedSrc = "https://www.google.com/maps?q=" + encodeURIComponent(address) + "&output=embed";
 
   return (
-    <section id="lokasi" className="py-16 px-6 bg-white relative overflow-hidden">
+    <section id="lokasi" className="py-16 px-6 relative overflow-hidden">
+      <Watermark />
       <div className="relative z-10 max-w-4xl mx-auto text-center">
         <h2 className="font-serif text-3xl mb-6 text-pink-700">Lokasi</h2>
         <p className="text-stone-600 mb-2 font-medium">{D.akad?.place}</p>

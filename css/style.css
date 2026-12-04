@@ -27,6 +27,12 @@ body { font-family: 'Inter', sans-serif; background: var(--cream); color: #29252
 .btn-primary:hover { background: var(--pink-600); transform: translateY(-1px); }
 .card { background: #fff; border-radius: 1rem; box-shadow: 0 8px 24px rgba(225,90,138,.08); }
 
+/* section needs to be a positioning context for watermark */
+.snap-section { position: relative; }
+
+/* Uniform background - sama seperti slide Undangan */
+.snap-container { background: linear-gradient(to bottom, #fdf2f8, #fce7f3, #eaf2e6); }
+
 /* Mobile full-screen slides */
 @media (max-width: 768px) {
   .snap-container { height: 100vh; overflow-y: auto; scroll-snap-type: none; scroll-behavior: smooth; }
