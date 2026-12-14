@@ -14,8 +14,8 @@ window.WEDDING = {
     "assets/Foto/MLJ03251.JPG",
   ],
   rekening: [
-    { bank: "BCA", number: "1234567890", name: "Afrianda Bahri" },
-    { bank: "Mandiri", number: "0987654321", name: "Ketrin Yoan Tamara" },
+    { bank: "BCA", number: "5245146628", name: "Afrianda Bahri" },
+    { bank: "Mandiri", number: "1670010736568", name: "Ketrin Yoan Tamara" },
   ],
   music: "assets/music/a-thousand-years.mp3", // letakkan file audio di sini
   // RSVP (Google Form). Ganti dengan URL form kamu (mode embedded).

@@ -1,7 +1,7 @@
 function Couple() {
   const D = window.WEDDING;
   const Card = ({p, className=""}) => (
-    <div className={"text-center card p-6 md:p-8 relative overflow-hidden " + className}>
+    <div className={"text-center p-6 md:p-8 relative overflow-hidden " + className}>
       <img src={p.photo} alt={p.name} className="w-48 h-48 md:w-64 md:h-64 rounded-full mx-auto object-cover border-4 border-pink-200 shadow relative z-10" />
       <div className="flex justify-center mt-3 relative z-10">
         {p === D.groom ? (

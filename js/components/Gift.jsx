@@ -16,7 +16,7 @@ function Gift() {
     <section id="gift" className="py-16 px-6 relative overflow-hidden">
       <Watermark />
       <div className="relative z-10 max-w-4xl mx-auto text-center">
-        <h2 className="font-serif text-3xl mb-6 text-pink-700">Wedding Gift</h2>
+        <h2 className="font-serif text-3xl mb-6 text-pink-700">Amplop Digital</h2>
         <p className="text-stone-600 mb-8">
           Doa restu Anda merupakan karunia yang sangat berarti. Jika berkenan memberikan tanda kasih:
         </p>

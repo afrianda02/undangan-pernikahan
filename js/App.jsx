@@ -46,8 +46,8 @@ function App() {
       {/* dots-nav dihapus: slide cukup discroll */}
       <div className="snap-section reveal"><Hero onStart={handleStart} /></div>
       <Couple />
-      <div className="snap-section reveal"><Event /></div>
-      <div className="snap-section reveal"><Location /></div>
+      <SaveTheDate />
+      <Event />
       <div className="snap-section reveal"><Gallery started={started} /></div>
       <div className="snap-section reveal"><RSVP /></div>
       <div className="snap-section reveal"><Gift /></div>

@@ -1,39 +1,48 @@
 function Gallery({ started }) {
   const D = window.WEDDING;
   const photos = D.gallery || [];
-  const [active, setActive] = React.useState(null);
+  const [idx, setIdx] = React.useState(0);
+  const [paused, setPaused] = React.useState(false);
+
+  React.useEffect(() => {
+    if (!started || paused || photos.length === 0) return;
+    const t = setInterval(() => setIdx(i => (i + 1) % photos.length), 5000);
+    return () => clearInterval(t);
+  }, [started, paused, photos.length]);
 
   return (
-    <section id="galeri" className="py-16 px-6 relative overflow-hidden">
-      <Watermark />
-      <div className="relative z-10 max-w-5xl mx-auto text-center">
-        <h2 className="font-serif text-3xl mb-6 text-pink-700">Galeri</h2>
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
-          {photos.map((src, i) => (
-            <button
-              key={i}
-              onClick={() => setActive(src)}
-              className="aspect-square overflow-hidden rounded-lg shadow border border-pink-100 bg-white"
-            >
-              <img
-                src={src}
-                alt={"Foto " + (i + 1)}
-                loading="lazy"
-                className="w-full h-full object-cover hover:scale-105 transition-transform duration-300"
-              />
-            </button>
-          ))}
-        </div>
+    <section
+      id="galeri"
+      className="relative w-full h-screen overflow-hidden bg-black"
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+    >
+      <div
+        className="absolute inset-0 flex transition-transform duration-700 ease-in-out"
+        style={{ transform: `translateX(-${idx * 100}%)` }}
+      >
+        {photos.map((g, i) => (
+          <div key={i} className="min-w-full h-screen relative">
+            <img
+              src={g}
+              alt={"foto " + (i + 1)}
+              className="w-full h-full object-cover transition-opacity duration-700"
+              style={{ opacity: i === idx ? 1 : 0.6 }}
+            />
+          </div>
+        ))}
       </div>
-
-      {active && (
-        <div
-          className="fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4"
-          onClick={() => setActive(null)}
-        >
-          <img src={active} alt="Foto besar" className="max-w-full max-h-full rounded-lg shadow-2xl" />
-        </div>
-      )}
+      <div className="absolute bottom-6 left-0 right-0 flex justify-center gap-2 z-10">
+        {photos.map((_, i) => (
+          <button
+            key={i}
+            onClick={() => setIdx(i)}
+            className={"w-2.5 h-2.5 rounded-full transition-all " + (i === idx ? "bg-pink-500 h-6" : "bg-white/60")}
+            aria-label={"foto " + (i + 1)}
+          ></button>
+        ))}
+      </div>
+      <div className="absolute top-6 left-0 right-0 text-center text-white/90 font-serif text-2xl z-10 drop-shadow">Galeri</div>
     </section>
   );
 }
