@@ -29,6 +29,12 @@ function App() {
     }
   }, [started]);
 
+  // Kunci scroll sampai "Buka Undangan" diklik
+  React.useEffect(() => {
+    document.body.style.overflow = started ? "" : "hidden";
+    return () => { document.body.style.overflow = ""; };
+  }, [started]);
+
   const scrollTo = (i) => {
     const container = containerRef.current;
     const els = container.querySelectorAll(".snap-section");
@@ -37,11 +43,11 @@ function App() {
 
   const handleStart = () => {
     setStarted(true);
-    scrollTo(1);
+    setTimeout(() => scrollTo(1), 0);
   };
 
   return (
-    <div ref={containerRef} className="snap-container">
+    <div ref={containerRef} className={"snap-container" + (started ? "" : " locked")}>
       {D.music && <audio ref={audioRef} src={D.music} loop />}
       {/* dots-nav dihapus: slide cukup discroll */}
       <div className="snap-section reveal"><Hero onStart={handleStart} /></div>

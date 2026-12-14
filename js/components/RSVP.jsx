@@ -48,19 +48,19 @@ function RSVP() {
     <section id="rsvp" className="py-16 px-6 relative overflow-hidden">
       <Watermark />
       <div className="relative z-10 max-w-4xl mx-auto text-center">
-        <h2 className="font-serif text-3xl mb-6 text-pink-700">RSVP & Ucapan</h2>
-        <p className="text-stone-600 mb-6">Mohon konfirmasi kehadiran Anda.</p>
+        <h2 className="font-script text-5xl md:text-7xl mb-6 text-pink-700">Wedding Wish</h2>
+        <p className="text-stone-600 mb-6">Kirimkan do'a dan ucapan kepada kedua mempelai.</p>
 
         <form onSubmit={submit} className="max-w-md mx-auto text-left space-y-3 mb-8">
           <input value={nama} onChange={(e)=>setNama(e.target.value)} maxLength={100}
             placeholder="Nama" className="w-full rounded-lg border border-pink-200 px-4 py-2" />
           <select value={kehadiran} onChange={(e)=>setKehadiran(e.target.value)}
             className="w-full rounded-lg border border-pink-200 px-4 py-2">
-            <option value="Hadir">Hadir</option>
+            <option value="Hadir">Hadir</option>  
             <option value="Tidak Hadir">Tidak Hadir</option>
           </select>
           <textarea value={comment} onChange={(e)=>setComment(e.target.value)} maxLength={1000}
-            placeholder="Ucapan / Comment" rows={3} className="w-full rounded-lg border border-pink-200 px-4 py-2" />
+            placeholder="--Ucapan--" rows={3} className="w-full rounded-lg border border-pink-200 px-4 py-2" />
           <button type="submit" disabled={busy}
             className="w-full bg-pink-600 text-white px-4 py-2 rounded-full text-sm hover:bg-pink-700 transition disabled:opacity-50">
             {busy ? "Mengirim…" : "Kirim"}

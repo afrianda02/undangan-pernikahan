@@ -33,6 +33,10 @@ body { font-family: 'Inter', sans-serif; background: var(--cream); color: #29252
 /* Uniform background - sama seperti slide Undangan */
 .snap-container { background: linear-gradient(to bottom, #fdf2f8, #fce7f3, #eaf2e6); }
 
+/* Kunci scroll sebelum "Buka Undangan" diklik */
+.snap-container.locked { overflow: hidden; height: 100vh; }
+.snap-container.locked .snap-section { min-height: 100vh; }
+
 /* Mobile full-screen slides */
 @media (max-width: 768px) {
   .snap-container { height: 100vh; overflow-y: auto; scroll-snap-type: none; scroll-behavior: smooth; }

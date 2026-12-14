@@ -50,7 +50,7 @@ function SaveTheDate() {
         <p className="uppercase tracking-[0.4em] text-pink-600 text-sm mb-4">Save the Date</p>
         <h2 className="font-script text-5xl md:text-6xl text-pink-700 mb-4">{D.groom.nickname} & {D.bride.nickname}</h2>
         <p className="text-xl text-stone-600 mb-8">{D.dateLabel}</p>
-        <button onClick={ics} className="btn-primary px-6 py-3 rounded-full text-sm">Simpan ke Kalender (.ics)</button>
+        <button onClick={ics} className="btn-primary px-6 py-3 rounded-full text-sm">Simpan ke Kalender</button>
       </div>
     </div>
   );

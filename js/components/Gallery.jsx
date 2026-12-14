@@ -42,7 +42,7 @@ function Gallery({ started }) {
           ></button>
         ))}
       </div>
-      <div className="absolute top-6 left-0 right-0 text-center text-white/90 font-serif text-2xl z-10 drop-shadow">Galeri</div>
+      <div className="absolute top-6 left-0 right-0 text-center font-script text-5xl md:text-7xl text-pink-700 z-10 drop-shadow">Our Gallery</div>
     </section>
   );
 }
