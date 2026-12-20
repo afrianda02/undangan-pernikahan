@@ -1,6 +1,7 @@
 function App() {
   const D = window.WEDDING;
   const [started, setStarted] = React.useState(false);
+  const [playing, setPlaying] = React.useState(false);
   const audioRef = React.useRef(null);
   const sections = ["hero","couple","event","location","gallery","rsvp","gift","footer"];
   const [active, setActive] = React.useState(0);
@@ -46,9 +47,26 @@ function App() {
     setTimeout(() => scrollTo(1), 0);
   };
 
+  const toggleMusic = () => {
+    const a = audioRef.current;
+    if (!a) return;
+    if (a.paused) { a.play().then(() => setPlaying(true)).catch(() => {}); }
+    else { a.pause(); setPlaying(false); }
+  };
+
   return (
     <div ref={containerRef} className={"snap-container" + (started ? "" : " locked")}>
-      {D.music && <audio ref={audioRef} src={D.music} loop />}
+      {D.music && <audio ref={audioRef} src={D.music} loop onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} />}
+      {started && D.music && (
+        <button
+          onClick={toggleMusic}
+          className={"disc-player " + (playing ? "playing" : "")}
+          aria-label={playing ? "Jeda musik" : "Putar musik"}
+          title={playing ? "Jeda musik" : "Putar musik"}
+        >
+          <span className="disc-label">{playing ? "❚❚" : "♪"}</span>
+        </button>
+      )}
       {/* dots-nav dihapus: slide cukup discroll */}
       <div className="snap-section reveal"><Hero onStart={handleStart} /></div>
       <Couple />

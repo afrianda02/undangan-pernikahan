@@ -17,7 +17,7 @@ window.WEDDING = {
     { bank: "BCA", number: "5245146628", name: "Afrianda Bahri" },
     { bank: "Mandiri", number: "1670010736568", name: "Ketrin Yoan Tamara" },
   ],
-  music: "assets/music/a-thousand-years.mp3", // letakkan file audio di sini
+  music: "assets/music/Yiruma-River-Flows-in-You.mp3", // letakkan file audio di sini
   // RSVP (Google Form). Ganti dengan URL form kamu (mode embedded).
   rsvpFormUrl: "", // contoh: "https://docs.google.com/forms/d/e/XXXX/viewform?embedded=true"
   // (Opsional) SheetDB API URL untuk menampilkan ucapan dari Google Sheet. Kosongkan jika tidak dipakai.
