@@ -4,7 +4,7 @@ window.WEDDING = {
   bride: { name: "Ketrin Yoan Tamara S.Tra", nickname: "Ketrin", parents: "Bpk. Alm. Daswar Vive Riyanto & Ibu Almh. Anastasia Yachinta Tri Harjanti", photo: "assets/Foto/MLJ03094.JPG" },
   date: "2027-01-17T09:00:00",
   dateLabel: "Minggu, 17 Januari 2027",
-  akad: { time: "08:00 - 09:00 WIB", place: "Tuscan Dreams", address: "Jl. Cipete IV No.6A, RT.2/RW.4, Cipete Sel., Kec. Cilandak, Kota Jakarta Selatan, Daerah Khusus Ibukota Jakarta 12410" },
+  akad: { time: "07:30 - 09:00 WIB", place: "Tuscan Dreams", address: "Jl. Cipete IV No.6A, RT.2/RW.4, Cipete Sel., Kec. Cilandak, Kota Jakarta Selatan, Daerah Khusus Ibukota Jakarta 12410" },
   resepsi: { time: "10:00 - 14:00 WIB", place: "Tuscan Dreams", address: "Jl. Cipete IV No.6A, RT.2/RW.4, Cipete Sel., Kec. Cilandak, Kota Jakarta Selatan, Daerah Khusus Ibukota Jakarta 12410" },
   mapsUrl: "https://maps.app.goo.gl/jzyM9dmbwHSHprhC8",
   gallery: [
@@ -12,10 +12,14 @@ window.WEDDING = {
     "assets/Foto/MLJ02995.JPG",
     "assets/Foto/MLJ03213.JPG",
     "assets/Foto/MLJ03251.JPG",
+    "assets/Foto/MLJ03193.JPG",
+    "assets/Foto/MLJ03305.JPG",
+    "assets/Foto/MLJ03126.JPG",
+    "assets/Foto/MLJ03094.JPG",
   ],
   rekening: [
     { bank: "BCA", number: "5245146628", name: "Afrianda Bahri" },
-    { bank: "Mandiri", number: "1670010736568", name: "Ketrin Yoan Tamara" },
+    { bank: "Mandiri", number: "1670010736568", name: "Katrin Yoan Tamara" },
   ],
   music: "assets/music/Yiruma-River-Flows-in-You.mp3", // letakkan file audio di sini
   // RSVP (Google Form). Ganti dengan URL form kamu (mode embedded).
@@ -33,3 +37,14 @@ function getGuestName() {
   return to ? decodeURIComponent(to.replace(/\+/g, " ")) : "Tamu Undangan";
 }
 window.getGuestName = getGuestName;
+
+// Nama sebelum pemisah "&" atau kata "dan" (untuk prefill form RSVP)
+function getGuestFirstName() {
+  const params = new URLSearchParams(window.location.search);
+  const to = params.get("to");
+  if (!to) return "";
+  return decodeURIComponent(to.replace(/\+/g, " "))
+    .split(/&|\bdan\b/i)[0]
+    .trim();
+}
+window.getGuestFirstName = getGuestFirstName;

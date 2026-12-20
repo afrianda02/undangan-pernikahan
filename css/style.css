@@ -16,6 +16,8 @@
 }
 
 body { font-family: 'Inter', sans-serif; background: var(--cream); color: #292524; }
+html, body { touch-action: manipulation; } /* cegah double-tap zoom */
+.snap-container { touch-action: pan-y; }  /* hanya scroll vertikal */
 .font-serif { font-family: 'Playfair Display', serif; }
 .font-script { font-family: 'Dancing Script', cursive; }
 

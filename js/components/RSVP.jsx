@@ -2,7 +2,7 @@ function RSVP() {
   const D = window.WEDDING;
   const endpoint = D.rsvpEndpoint || "rsvp.php";
   const [list, setList] = React.useState([]);
-  const [nama, setNama] = React.useState("");
+  const [nama, setNama] = React.useState(() => (window.getGuestFirstName ? window.getGuestFirstName() : ""));
   const [kehadiran, setKehadiran] = React.useState("Hadir");
   const [comment, setComment] = React.useState("");
   const [busy, setBusy] = React.useState(false);

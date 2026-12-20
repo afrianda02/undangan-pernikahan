@@ -3,6 +3,7 @@ function Gallery({ started }) {
   const photos = D.gallery || [];
   const [idx, setIdx] = React.useState(0);
   const [paused, setPaused] = React.useState(false);
+  const startX = React.useRef(null);
 
   React.useEffect(() => {
     if (!started || paused || photos.length === 0) return;
@@ -10,12 +11,30 @@ function Gallery({ started }) {
     return () => clearInterval(t);
   }, [started, paused, photos.length]);
 
+  const next = () => setIdx(i => (i + 1) % photos.length);
+  const prev = () => setIdx(i => (i - 1 + photos.length) % photos.length);
+
+  const onTouchStart = (e) => {
+    setPaused(true);
+    startX.current = e.touches[0].clientX;
+  };
+  const onTouchEnd = (e) => {
+    if (startX.current == null) return;
+    const dx = e.changedTouches[0].clientX - startX.current;
+    if (Math.abs(dx) > 40) { if (dx < 0) next(); else prev(); }
+    startX.current = null;
+    setPaused(false);
+  };
+
   return (
     <section
       id="galeri"
       className="relative w-full h-screen overflow-hidden bg-black"
+      style={{ touchAction: "pan-x" }}
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
+      onTouchStart={onTouchStart}
+      onTouchEnd={onTouchEnd}
     >
       <div
         className="absolute inset-0 flex transition-transform duration-700 ease-in-out"
