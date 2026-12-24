@@ -4,6 +4,7 @@ function Gallery({ started }) {
   const [idx, setIdx] = React.useState(0);
   const [paused, setPaused] = React.useState(false);
   const startX = React.useRef(null);
+  const startY = React.useRef(null);
 
   React.useEffect(() => {
     if (!started || paused || photos.length === 0) return;
@@ -17,20 +18,24 @@ function Gallery({ started }) {
   const onTouchStart = (e) => {
     setPaused(true);
     startX.current = e.touches[0].clientX;
+    startY.current = e.touches[0].clientY;
   };
   const onTouchEnd = (e) => {
     if (startX.current == null) return;
     const dx = e.changedTouches[0].clientX - startX.current;
-    if (Math.abs(dx) > 40) { if (dx < 0) next(); else prev(); }
+    const dy = startY.current == null ? 0 : e.changedTouches[0].clientY - startY.current;
+    // Hanya geser foto bila gerakan dominan horizontal; vertikal = scroll halaman
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) { if (dx < 0) next(); else prev(); }
     startX.current = null;
+    startY.current = null;
     setPaused(false);
   };
 
   return (
     <section
       id="galeri"
-      className="relative w-full h-screen overflow-hidden bg-black"
-      style={{ touchAction: "pan-x" }}
+      className="relative w-full h-[100dvh] overflow-hidden bg-black"
+      style={{ touchAction: "pan-x pan-y" }}
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       onTouchStart={onTouchStart}
@@ -41,7 +46,7 @@ function Gallery({ started }) {
         style={{ transform: `translateX(-${idx * 100}%)` }}
       >
         {photos.map((g, i) => (
-          <div key={i} className="min-w-full h-screen relative">
+          <div key={i} className="min-w-full h-[100dvh] relative">
             <img
               src={g}
               alt={"foto " + (i + 1)}
