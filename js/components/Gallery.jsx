@@ -45,7 +45,7 @@ function Gallery({ started }) {
             <img
               src={g}
               alt={"foto " + (i + 1)}
-              className="w-full h-full object-cover transition-opacity duration-700"
+              className={"w-full h-full object-cover transition-opacity duration-700" + (i === idx ? " kenburns-active" : "")}
               style={{ opacity: i === idx ? 1 : 0.6 }}
             />
           </div>

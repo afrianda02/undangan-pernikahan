@@ -7,6 +7,27 @@ function App() {
   const [active, setActive] = React.useState(0);
   const containerRef = React.useRef(null);
 
+  // Parallax halus untuk foto mempelai (mengikuti scroll container)
+  React.useEffect(() => {
+    const container = containerRef.current;
+    if (!container || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let raf = 0;
+    const update = () => {
+      raf = 0;
+      const mid = container.clientHeight / 2;
+      container.querySelectorAll(".parallax-photo").forEach((img) => {
+        const r = img.getBoundingClientRect();
+        const offset = (r.top + r.height / 2 - mid) * -0.06;
+        img.style.transform = "translateY(" + Math.max(-14, Math.min(14, offset)).toFixed(1) + "px) scale(1.08)";
+      });
+    };
+    const onScroll = () => { if (!raf) raf = requestAnimationFrame(update); };
+    update();
+    container.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => { cancelAnimationFrame(raf); container.removeEventListener("scroll", onScroll); window.removeEventListener("resize", onScroll); };
+  }, []);
+
   React.useEffect(() => {
     const container = containerRef.current;
     if (!container) return;
@@ -56,6 +77,7 @@ function App() {
 
   return (
     <div ref={containerRef} className={"snap-container" + (started ? "" : " locked")}>
+      <PetalsCanvas />
       {D.music && <audio ref={audioRef} src={D.music} loop onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} />}
       {started && D.music && (
         <button

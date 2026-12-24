@@ -71,6 +71,45 @@ html, body { touch-action: manipulation; } /* cegah double-tap zoom */
 .itik-sides::before { left: 0; }
 .itik-sides::after { right: 0; transform: scaleX(-1); }
 
+/* halaman awal: watermark bernafas & bergoyang sangat lembut (tanpa foto) */
+.hero-cover .gunungan-center { animation: hero-gunungan 7s ease-in-out infinite alternate; will-change: transform, opacity; }
+.hero-cover .itik-sides::before { animation: hero-itik-left 5.5s ease-in-out infinite alternate; will-change: transform; }
+.hero-cover .itik-sides::after { animation: hero-itik-right 5.5s ease-in-out infinite alternate; will-change: transform; }
+@keyframes hero-gunungan {
+  from { transform: scale(1); opacity: 0.15; }
+  to { transform: scale(1.09); opacity: 0.24; }
+}
+@keyframes hero-itik-left {
+  from { transform: translateX(0); }
+  to { transform: translateX(10px); }
+}
+@keyframes hero-itik-right {
+  from { transform: scaleX(-1) translateX(0); }
+  to { transform: scaleX(-1) translateX(10px); }
+}
+
+/* tombol Buka Undangan: kilau lembut melintas */
+.hero-open-btn { overflow: hidden; isolation: isolate; }
+.hero-open-btn::after {
+  content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background: linear-gradient(105deg, transparent 35%, rgba(255,255,255,.45) 50%, transparent 65%);
+  transform: translateX(-130%);
+  animation: hero-btn-shine 3.6s ease-in-out infinite;
+}
+@keyframes hero-btn-shine {
+  0%, 55% { transform: translateX(-130%); }
+  80%, 100% { transform: translateX(130%); }
+}
+
+/* kelopak bunga melayang (global, canvas) */
+.petals-canvas { position: fixed; inset: 0; z-index: 30; pointer-events: none; }
+
+/* foto bergerak halus: Ken Burns + parallax */
+.kenburns { animation: kenburns 18s ease-in-out infinite alternate; will-change: transform; }
+.kenburns-active { animation: kenburns 6s ease-in-out infinite alternate; will-change: transform; }
+@keyframes kenburns { from { transform: scale(1.02); } to { transform: scale(1.14); } }
+.parallax-photo { will-change: transform; }
+
 /* disc player (musik) */
 .disc-player {
   position: fixed; right: 16px; bottom: 16px; z-index: 60;
@@ -91,7 +130,15 @@ html, body { touch-action: manipulation; } /* cegah double-tap zoom */
   box-shadow: inset 0 0 0 2px rgba(255,255,255,.35);
 }
 @keyframes disc-spin { to { transform: rotate(360deg); } }
-@media (prefers-reduced-motion: reduce) { .disc-player { animation: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .disc-player { animation: none; }
+  .kenburns, .kenburns-active { animation: none; }
+  .hero-cover .gunungan-center,
+  .hero-cover .itik-sides::before,
+  .hero-cover .itik-sides::after,
+  .hero-open-btn::after { animation: none; }
+  .petals-canvas { display: none; }
+}
 
 .dots-nav { position: fixed; right: 12px; top: 50%; transform: translateY(-50%); z-index: 50; display: none; flex-direction: column; gap: 8px; }
 @media (max-width: 768px) { .dots-nav { display: flex; } }
