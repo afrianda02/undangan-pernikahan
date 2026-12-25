@@ -1,17 +1,17 @@
 // Data undangan - edit sesuai kebutuhan
 window.WEDDING = {
-  groom: { name: "Afrianda Bahri S.Kom", nickname: "Afrianda", parents: "Bpk. Gusrianto & Ibu Zulhana Devianti", photo: "assets/Foto/MLJ03193.JPG" },
-  bride: { name: "Ketrin Yoan Tamara S.Tra", nickname: "Ketrin", parents: "Bpk. Alm. Daswar Viverianto & Ibu Almh. Anastasia Yachinta Tri Harjanti", photo: "assets/Foto/MLJ03094.JPG" },
+  groom: { name: "Afrianda Bahri S.Kom", nickname: "Afrianda", details:"Putra Pertama dari",parents: "Bpk. Gusrianto & Ibu Zulhana Devianti", photo: "assets/Foto/MLJ03193.JPG" },
+  bride: { name: "Ketrin Yoan Tamara S.Tra", nickname: "Ketrin", details:"Putri Ketiga dari",parents: "Bpk. Alm. Daswar Viverianto & Ibu Almh. Anastasia Yachinta Tri Harjanti", photo: "assets/Foto/MLJ03094.JPG" },
   date: "2027-01-17T09:00:00",
   dateLabel: "Minggu, 17 Januari 2027",
   akad: { time: "07:30 - 09:00 WIB", place: "Tuscan Dreams", address: "Jl. Cipete IV No.6A, RT.2/RW.4, Cipete Sel., Kec. Cilandak, Kota Jakarta Selatan, Daerah Khusus Ibukota Jakarta 12410" },
-  resepsi: { time: "10:00 - 14:00 WIB", place: "Tuscan Dreams", address: "Jl. Cipete IV No.6A, RT.2/RW.4, Cipete Sel., Kec. Cilandak, Kota Jakarta Selatan, Daerah Khusus Ibukota Jakarta 12410" },
+  resepsi: { time: "10:30 - 14:00 WIB", place: "Tuscan Dreams", address: "Jl. Cipete IV No.6A, RT.2/RW.4, Cipete Sel., Kec. Cilandak, Kota Jakarta Selatan, Daerah Khusus Ibukota Jakarta 12410" },
   mapsUrl: "https://maps.app.goo.gl/jzyM9dmbwHSHprhC8",
   gallery: [
     "assets/Foto/MLJ02981.JPG",
     "assets/Foto/MLJ02995.JPG",
     "assets/Foto/MLJ03213.JPG",
-    "assets/Foto/MLJ03251.JPG",
+    "assets/Foto/MLJ03241.JPG",
     "assets/Foto/MLJ03193.JPG",
     "assets/Foto/MLJ03305.jpg",
     "assets/Foto/MLJ03126.jpg",
