@@ -1,5 +1,27 @@
 function SaveTheDate() {
   const D = window.WEDDING;
+  const [now, setNow] = React.useState(new Date());
+  React.useEffect(() => {
+    const targetMs = new Date(D.date).getTime();
+    if (Date.now() >= targetMs) return;
+    const t = setInterval(() => {
+      if (document.hidden) return;
+      setNow(new Date());
+      if (Date.now() >= targetMs) clearInterval(t);
+    }, 1000);
+    return () => clearInterval(t);
+  }, []);
+  const diff = Math.max(0, new Date(D.date) - now);
+  const days = Math.floor(diff / 86400000);
+  const hours = Math.floor((diff % 86400000) / 3600000);
+  const mins = Math.floor((diff % 3600000) / 60000);
+  const secs = Math.floor((diff % 60000) / 1000);
+  const Item = ({label, val}) => (
+    <div className="bg-white rounded-lg shadow p-2 md:p-3 border border-pink-200 text-center">
+      <div className="text-xl md:text-2xl font-bold tabular-nums">{val}</div>
+      <div className="text-xs text-stone-500">{label}</div>
+    </div>
+  );
 
   const ics = () => {
     const name = D.groom.nickname + " & " + D.bride.nickname;
@@ -77,10 +99,16 @@ function SaveTheDate() {
     <div className="snap-section reveal py-16 px-6 relative overflow-hidden">
       <Watermark />
       <div className="relative z-10 max-w-2xl mx-auto text-center">
-        <p className="uppercase tracking-[0.4em] text-pink-600 text-sm mb-4">Save the Date</p>
+        <p className="uppercase tracking-[0.4em] text-pink-600 text-sm mb-4">Counting the Days</p>
         <h2 className="font-script text-5xl md:text-6xl text-pink-700 mb-4">{D.groom.nickname} & {D.bride.nickname}</h2>
-        <p className="text-xl text-stone-600 mb-8">{D.dateLabel}</p>
-        <button onClick={handleSave} className="btn-primary px-6 py-3 rounded-full text-sm">
+        <p className="text-xl text-stone-600 mb-6">{D.dateLabel}</p>
+        <div className="grid grid-cols-4 gap-2 w-full max-w-xs mx-auto">
+          <Item label="Hari" val={days} />
+          <Item label="Jam" val={hours} />
+          <Item label="Menit" val={mins} />
+          <Item label="Detik" val={secs} />
+        </div>
+        <button onClick={handleSave} className="btn-primary px-6 py-3 rounded-full text-sm mt-6">
           Simpan ke Kalender
         </button>
       </div>

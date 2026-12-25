@@ -1,7 +1,7 @@
 // Data undangan - edit sesuai kebutuhan
 window.WEDDING = {
   groom: { name: "Afrianda Bahri S.Kom", nickname: "Afrianda", parents: "Bpk. Gusrianto & Ibu Zulhana Devianti", photo: "assets/Foto/MLJ03193.JPG" },
-  bride: { name: "Ketrin Yoan Tamara S.Tra", nickname: "Ketrin", parents: "Bpk. Alm. Daswar Vive Riyanto & Ibu Almh. Anastasia Yachinta Tri Harjanti", photo: "assets/Foto/MLJ03094.JPG" },
+  bride: { name: "Ketrin Yoan Tamara S.Tra", nickname: "Ketrin", parents: "Bpk. Alm. Daswar Viverianto & Ibu Almh. Anastasia Yachinta Tri Harjanti", photo: "assets/Foto/MLJ03094.JPG" },
   date: "2027-01-17T09:00:00",
   dateLabel: "Minggu, 17 Januari 2027",
   akad: { time: "07:30 - 09:00 WIB", place: "Tuscan Dreams", address: "Jl. Cipete IV No.6A, RT.2/RW.4, Cipete Sel., Kec. Cilandak, Kota Jakarta Selatan, Daerah Khusus Ibukota Jakarta 12410" },
