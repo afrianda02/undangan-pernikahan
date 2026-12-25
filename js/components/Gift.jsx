@@ -18,12 +18,12 @@ function Gift() {
       <div className="relative z-10 max-w-4xl mx-auto text-center">
         <h2 className="font-script text-5xl md:text-7xl mb-6 text-pink-700">Wedding Gift</h2>
         <p className="text-stone-600 mb-8">
-          Doa restu Anda merupakan karunia yang sangat berarti. Jika berkenan memberikan tanda kasih, anda dapat mengirimkan kado secara cashless:
+          Doa restu Anda merupakan karunia yang sangat berarti bagi kami. Jika berkenan memberikan tanda kasih, Anda dapat mengirimkannya secara cashless melalui rekening berikut:
         </p>
 
         <div className="grid md:grid-cols-2 gap-6 mb-8">
           {rekening.map((r, i) => (
-            <div key={i} className="bg-pink-50 rounded-xl p-6 shadow border border-pink-100">
+            <div key={i} className="event-arch-card px-6 pb-6">
               <h3 className="font-serif text-xl mb-2">{r.bank}</h3>
               <p className="text-2xl font-bold tracking-wider mb-1">{r.number}</p>
               <p className="text-sm text-stone-500 mb-4">a.n. {r.name}</p>
@@ -38,7 +38,7 @@ function Gift() {
         </div>
 
         {D.qrisImage && (
-          <div className="bg-pink-50 rounded-xl p-6 shadow border border-pink-100 inline-block">
+          <div className="event-arch-card px-6 pb-6 inline-block">
             <h3 className="font-serif text-xl mb-4">QRIS</h3>
             <img src={D.qrisImage} alt="QRIS" className="w-48 h-48 mx-auto object-contain" />
             <p className="text-sm text-stone-500 mt-3">Scan dengan aplikasi pembayaran</p>

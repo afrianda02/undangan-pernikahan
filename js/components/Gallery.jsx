@@ -67,6 +67,9 @@ function Gallery({ started }) {
         ))}
       </div>
       <div className="absolute top-6 left-0 right-0 text-center font-script text-5xl md:text-7xl text-pink-700 z-10 drop-shadow">Our Gallery</div>
+      <p className="absolute top-24 md:top-32 left-0 right-0 px-6 text-center italic text-white/90 text-sm md:text-base z-10 drop-shadow">
+        Setiap kisah cinta itu indah, tetapi kisah kami adalah favorit saya.
+      </p>
     </section>
   );
 }

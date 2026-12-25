@@ -14,7 +14,26 @@ function App() {
     let raf = 0;
     const update = () => {
       raf = 0;
-      const mid = container.clientHeight / 2;
+      const mid = window.innerHeight / 2;
+
+      // Scrub animasi masuk foto mempelai mengikuti posisi slide di layar
+      container.querySelectorAll(".couple-photo-enter").forEach((card) => {
+        const section = card.closest(".snap-section") || card;
+        const r = section.getBoundingClientRect();
+        const distance = Math.abs((r.top + r.height / 2) - mid);
+        const range = Math.max(1, window.innerHeight * 0.55);
+        const raw = 1 - Math.min(1, distance / range);
+        const ease = 1 - Math.pow(1 - raw, 3);
+        const dir = card.classList.contains("couple-enter-left") ? -1 : 1;
+        card.style.transform = "translateX(" + (dir * (1 - ease) * 72).toFixed(1) + "px)";
+        card.style.opacity = (0.12 + ease * 0.88).toFixed(3);
+        card.querySelectorAll(".enter-item").forEach((item, i) => {
+          const local = Math.max(0, Math.min(1, ease * 1.5 - i * 0.22));
+          item.style.opacity = local.toFixed(3);
+          item.style.transform = "translateY(" + ((1 - local) * 14).toFixed(1) + "px)";
+        });
+      });
+
       container.querySelectorAll(".parallax-photo").forEach((img) => {
         const r = img.getBoundingClientRect();
         const offset = (r.top + r.height / 2 - mid) * -0.06;
@@ -24,8 +43,9 @@ function App() {
     const onScroll = () => { if (!raf) raf = requestAnimationFrame(update); };
     update();
     container.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onScroll);
-    return () => { cancelAnimationFrame(raf); container.removeEventListener("scroll", onScroll); window.removeEventListener("resize", onScroll); };
+    return () => { cancelAnimationFrame(raf); container.removeEventListener("scroll", onScroll); window.removeEventListener("scroll", onScroll); window.removeEventListener("resize", onScroll); };
   }, []);
 
   React.useEffect(() => {
@@ -40,7 +60,7 @@ function App() {
           if (idx >= 0) setActive(idx);
         }
       });
-    }, { threshold: 0.5, root: container });
+    }, { threshold: 0.35 });
     els.forEach(el => io.observe(el));
     return () => io.disconnect();
   }, []);

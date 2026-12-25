@@ -12,7 +12,10 @@ function Hero({ onStart }) {
         <p className="text-stone-500 text-sm mb-1">Kepada Yth.</p>
         <p className="text-xl font-medium text-pink-700">{guest}</p>
       </div>
-      <a href="#acara" onClick={(e)=>{e.preventDefault(); onStart && onStart();}} className="hero-open-btn relative z-10 mt-10 px-6 py-3 btn-primary rounded-full text-sm fade-in" style={{animationDelay:'0.65s'}}>Buka Undangan</a>
+      <p className="relative z-10 max-w-md text-sm md:text-base text-stone-600 mt-4 fade-in" style={{animationDelay:'0.65s'}}>
+        Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir.
+      </p>
+      <a href="#acara" onClick={(e)=>{e.preventDefault(); onStart && onStart();}} className="hero-open-btn relative z-10 mt-6 px-6 py-3 btn-primary rounded-full text-sm fade-in" style={{animationDelay:'0.8s'}}>Buka Undangan</a>
     </section>
   );
 }

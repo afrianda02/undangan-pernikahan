@@ -49,7 +49,7 @@ function RSVP() {
       <Watermark />
       <div className="relative z-10 max-w-4xl mx-auto text-center">
         <h2 className="font-script text-5xl md:text-7xl mb-6 text-pink-700">Wedding Wish</h2>
-        <p className="text-stone-600 mb-6">Kirimkan do'a dan ucapan kepada kedua mempelai.</p>
+        <p className="text-stone-600 mb-6">Kirimkan doa &amp; ucapan kepada kedua mempelai.</p>
 
         <form onSubmit={submit} className="max-w-md mx-auto text-left space-y-3 mb-8">
           <input value={nama} onChange={(e)=>setNama(e.target.value)} maxLength={100}
