@@ -13,8 +13,8 @@ window.WEDDING = {
     "assets/Foto/MLJ03213.JPG",
     "assets/Foto/MLJ03251.JPG",
     "assets/Foto/MLJ03193.JPG",
-    "assets/Foto/MLJ03305.JPG",
-    "assets/Foto/MLJ03126.JPG",
+    "assets/Foto/MLJ03305.jpg",
+    "assets/Foto/MLJ03126.jpg",
     "assets/Foto/MLJ03094.JPG",
   ],
   rekening: [

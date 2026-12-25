@@ -3,8 +3,6 @@ function App() {
   const [started, setStarted] = React.useState(false);
   const [playing, setPlaying] = React.useState(false);
   const audioRef = React.useRef(null);
-  const sections = ["hero","couple","event","location","gallery","rsvp","gift","footer"];
-  const [active, setActive] = React.useState(0);
   const containerRef = React.useRef(null);
 
   // Parallax halus untuk foto mempelai (mengikuti scroll container)
@@ -12,33 +10,22 @@ function App() {
     const container = containerRef.current;
     if (!container || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     let raf = 0;
+    const images = Array.from(container.querySelectorAll(".parallax-photo"));
     const update = () => {
       raf = 0;
       const mid = window.innerHeight / 2;
+      const isMobile = window.innerWidth <= 768;
 
-      // Scrub animasi masuk foto mempelai mengikuti posisi slide di layar
-      container.querySelectorAll(".couple-photo-enter").forEach((card) => {
-        const section = card.closest(".snap-section") || card;
-        const r = section.getBoundingClientRect();
-        const distance = Math.abs((r.top + r.height / 2) - mid);
-        const range = Math.max(1, window.innerHeight * 0.55);
-        const raw = 1 - Math.min(1, distance / range);
-        const ease = 1 - Math.pow(1 - raw, 3);
-        const dir = card.classList.contains("couple-enter-left") ? -1 : 1;
-        card.style.transform = "translateX(" + (dir * (1 - ease) * 72).toFixed(1) + "px)";
-        card.style.opacity = (0.12 + ease * 0.88).toFixed(3);
-        card.querySelectorAll(".enter-item").forEach((item, i) => {
-          const local = Math.max(0, Math.min(1, ease * 1.5 - i * 0.22));
-          item.style.opacity = local.toFixed(3);
-          item.style.transform = "translateY(" + ((1 - local) * 14).toFixed(1) + "px)";
-        });
-      });
-
-      container.querySelectorAll(".parallax-photo").forEach((img) => {
+      const imgData = isMobile ? [] : images.map((img) => {
         const r = img.getBoundingClientRect();
-        const offset = (r.top + r.height / 2 - mid) * -0.06;
-        img.style.transform = "translateY(" + Math.max(-14, Math.min(14, offset)).toFixed(1) + "px) scale(1.08)";
+        return { img, center: r.top + r.height / 2 };
       });
+
+      for (const { img, center } of imgData) {
+        const offset = (center - mid) * -0.06;
+        img.style.transform = "translateY(" + Math.max(-14, Math.min(14, offset)).toFixed(1) + "px) scale(1.08)";
+      }
+      if (isMobile) images.forEach((img) => { img.style.transform = "none"; });
     };
     const onScroll = () => { if (!raf) raf = requestAnimationFrame(update); };
     update();
@@ -56,8 +43,6 @@ function App() {
       entries.forEach(e => {
         if (e.isIntersecting) {
           e.target.classList.add("in");
-          const idx = Array.from(els).indexOf(e.target);
-          if (idx >= 0) setActive(idx);
         }
       });
     }, { threshold: 0.35 });

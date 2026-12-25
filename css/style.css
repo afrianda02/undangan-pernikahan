@@ -21,7 +21,7 @@ html, body { touch-action: manipulation; } /* cegah double-tap zoom */
 .font-serif { font-family: 'Playfair Display', serif; }
 .font-script { font-family: 'Dancing Script', cursive; }
 
-@keyframes fadeIn { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
 .fade-in { animation: fadeIn .8s ease both; }
 
 .section-title { font-family: 'Playfair Display', serif; }
@@ -68,14 +68,14 @@ html, body { touch-action: manipulation; } /* cegah double-tap zoom */
 }
 
 /* section reveal */
-.reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
-.reveal.in { opacity: 1; transform: none; }
+.reveal { opacity: 0; transition: opacity .7s ease; }
+.reveal.in { opacity: 1; }
 
-/* foto mempelai: muncul bergeser mengikuti scroll (diatur via JS/rAF di App.jsx) */
-.couple-photo-enter { opacity: 0; will-change: transform, opacity; }
-.couple-photo-enter.couple-enter-left { transform: translateX(-72px); }
-.couple-photo-enter.couple-enter-right { transform: translateX(72px); }
-.couple-photo-enter .enter-item { opacity: 0; transform: translateY(14px); }
+/* foto mempelai: hidden dulu, lalu fade+scale saat slide mendapat .in (dari observer) */
+.couple-photo-enter { opacity: 0; transform: scale(0.96); transition: opacity .8s ease .15s, transform .8s ease .15s; will-change: opacity, transform; }
+.snap-section.in .couple-photo-enter { opacity: 1; transform: none; }
+.couple-photo-enter .enter-item { opacity: 0; transition: opacity .7s ease; }
+.snap-section.in .couple-photo-enter .enter-item { opacity: 1; }
 @media (prefers-reduced-motion: reduce) {
   .couple-photo-enter, .couple-photo-enter .enter-item { opacity: 1 !important; transform: none !important; transition: none !important; }
 }

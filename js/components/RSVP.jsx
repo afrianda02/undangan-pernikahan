@@ -9,6 +9,7 @@ function RSVP() {
   const [msg, setMsg] = React.useState("");
 
   const load = React.useCallback(() => {
+    if (document.hidden) return; // pause polling saat tab tidak terlihat
     fetch(endpoint)
       .then((r) => r.json())
       .then((d) => { if (d && d.ok) setList(d.data || []); })
@@ -18,7 +19,9 @@ function RSVP() {
   React.useEffect(() => {
     load();
     const t = setInterval(load, 10000); // near-realtime polling
-    return () => clearInterval(t);
+    const onVis = () => { if (!document.hidden) load(); };
+    document.addEventListener("visibilitychange", onVis);
+    return () => { clearInterval(t); document.removeEventListener("visibilitychange", onVis); };
   }, [load]);
 
   const submit = async (e) => {

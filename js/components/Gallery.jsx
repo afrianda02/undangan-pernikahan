@@ -40,6 +40,7 @@ function Gallery({ started }) {
       onMouseLeave={() => setPaused(false)}
       onTouchStart={onTouchStart}
       onTouchEnd={onTouchEnd}
+      onTouchCancel={() => { startX.current = null; startY.current = null; setPaused(false); }}
     >
       <div
         className="absolute inset-0 flex transition-transform duration-700 ease-in-out"
@@ -50,6 +51,8 @@ function Gallery({ started }) {
             <img
               src={g}
               alt={"foto " + (i + 1)}
+              loading="lazy"
+              decoding="async"
               className={"w-full h-full object-cover transition-opacity duration-700" + (i === idx ? " kenburns-active" : "")}
               style={{ opacity: i === idx ? 1 : 0.6 }}
             />

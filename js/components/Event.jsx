@@ -2,7 +2,13 @@ function Event() {
   const D = window.WEDDING;
   const [now, setNow] = React.useState(new Date());
   React.useEffect(() => {
-    const t = setInterval(() => setNow(new Date()), 1000);
+    const targetMs = new Date(D.date).getTime();
+    if (Date.now() >= targetMs) return;
+    const t = setInterval(() => {
+      if (document.hidden) return; // hemat saat tab tidak terlihat
+      setNow(new Date());
+      if (Date.now() >= targetMs) clearInterval(t);
+    }, 1000);
     return () => clearInterval(t);
   }, []);
   const target = new Date(D.date);

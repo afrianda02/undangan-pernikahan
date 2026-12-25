@@ -10,7 +10,9 @@ function PetalsCanvas() {
     let w = 0, h = 0, raf = 0, running = true;
     const petals = [];
 
-    const count = () => Math.min(30, Math.max(14, Math.floor(window.innerWidth / 45)));
+    const count = () => window.innerWidth < 768
+      ? Math.min(18, Math.max(10, Math.floor(window.innerWidth / 60)))
+      : Math.min(30, Math.max(14, Math.floor(window.innerWidth / 45)));
     const spawn = (initial) => {
       const leaf = Math.random() < 0.5;
       return {
@@ -31,7 +33,7 @@ function PetalsCanvas() {
     };
 
     const resize = () => {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const dpr = Math.min(window.devicePixelRatio || 1, window.innerWidth < 768 ? 1.25 : 1.75);
       w = window.innerWidth; h = window.innerHeight;
       canvas.width = w * dpr; canvas.height = h * dpr;
       canvas.style.width = w + "px"; canvas.style.height = h + "px";
