@@ -51,7 +51,8 @@ function RSVP() {
     <section id="rsvp" className="py-16 px-6 relative overflow-hidden">
       <Watermark />
       <div className="relative z-10 max-w-4xl mx-auto text-center">
-        <h2 className="font-script text-5xl md:text-7xl mb-6 text-pink-700">Wedding Wish</h2>
+        <h2 className="font-script text-5xl md:text-7xl mb-3 text-pink-700">Wedding Wish</h2>
+        <PatternDivider className="mb-5" />
         <p className="text-stone-600 mb-6">Kirimkan doa &amp; ucapan kepada kedua mempelai.</p>
 
         <form onSubmit={submit} className="max-w-md mx-auto text-left space-y-3 mb-8">

@@ -100,7 +100,8 @@ function SaveTheDate() {
       <Watermark />
       <div className="relative z-10 max-w-2xl mx-auto text-center">
         <p className="uppercase tracking-[0.4em] text-pink-600 text-sm mb-4">Counting the Days</p>
-        <h2 className="font-script text-5xl md:text-6xl text-pink-700 mb-4">{D.groom.nickname} & {D.bride.nickname}</h2>
+        <h2 className="font-script text-5xl md:text-6xl text-pink-700 mb-3">{D.groom.nickname} & {D.bride.nickname}</h2>
+        <PatternDivider className="mb-4" />
         <p className="text-xl text-stone-600 mb-6">{D.dateLabel}</p>
         <div className="grid grid-cols-4 gap-2 w-full max-w-xs mx-auto">
           <Item label="Hari" val={days} />

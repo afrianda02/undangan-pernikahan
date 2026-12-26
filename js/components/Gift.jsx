@@ -15,8 +15,10 @@ function Gift() {
   return (
     <section id="gift" className="py-16 px-6 relative overflow-hidden">
       <Watermark />
+      <PatternFrame />
       <div className="relative z-10 max-w-4xl mx-auto text-center">
-        <h2 className="font-script text-5xl md:text-7xl mb-6 text-pink-700">Wedding Gift</h2>
+        <h2 className="font-script text-5xl md:text-7xl mb-3 text-pink-700">Wedding Gift</h2>
+        <PatternDivider className="mb-6" />
         <p className="text-stone-600 mb-8">
           Doa restu Anda merupakan karunia yang sangat berarti bagi kami. Jika berkenan memberikan tanda kasih, Anda dapat mengirimkannya secara cashless melalui rekening berikut:
         </p>

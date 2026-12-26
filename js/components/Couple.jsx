@@ -20,8 +20,10 @@ function Couple() {
       {/* Slide 1: We Found Love + QS. Ar-Rum:21 */}
       <div className="snap-section reveal py-8 px-4 md:py-16 md:px-6">
         <Watermark />
+        <PatternFrame />
         <div className="max-w-md mx-auto md:max-w-2xl w-full flex flex-col items-center gap-5">
           <h2 className="font-script text-5xl md:text-7xl text-pink-700 text-center">We Found Love</h2>
+          <PatternDivider />
           <blockquote className="text-center text-base md:text-xl italic text-stone-600 px-2 leading-relaxed">
             “Dan di antara tanda-tanda kebesaran-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu cenderung dan merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan sayang. Sungguh, pada yang demikian itu benar-benar terdapat tanda-tanda kebesaran Allah bagi kaum yang berpikir.”
             <footer className="not-italic text-pink-700 text-sm md:text-base mt-3">— QS. Ar-Rum: 21</footer>
@@ -31,6 +33,7 @@ function Couple() {
       {/* Slide 2: salam pembuka + mempelai pria */}
       <div className="snap-section reveal py-8 px-4 md:py-16 md:px-6">
         <Watermark />
+        <PatternFrame />
         <div className="max-w-md mx-auto md:max-w-xl w-full flex flex-col items-center gap-4">
           <p className="text-center text-base md:text-xl text-stone-600">
             Assalamu’alaikum Warahmatullahi Wabarakatuh<br/>
@@ -42,6 +45,7 @@ function Couple() {
       {/* Slide 3: mempelai wanita */}
       <div className="snap-section reveal py-8 px-4 md:py-16 md:px-6">
         <Watermark />
+        <PatternFrame />
         <div className="max-w-md mx-auto md:max-w-xl w-full flex flex-col items-center gap-4">
           <Card p={D.bride} className="w-full" />
         </div>

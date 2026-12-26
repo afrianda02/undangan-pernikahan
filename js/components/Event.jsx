@@ -6,8 +6,10 @@ function Event() {
       {/* Slide Wedding Event: Akad + Resepsi */}
       <div id="acara" className="snap-section reveal py-16 px-6 relative overflow-hidden">
         <Watermark />
+        <PatternFrame />
         <div className="relative z-10 max-w-6xl mx-auto text-center">
           <h2 className="font-script text-5xl md:text-7xl mb-2 text-pink-700">Wedding Event</h2>
+          <PatternDivider className="mb-3" />
           <p className="text-stone-600 mb-1">Yang akan dilaksanakan pada:</p>
           <h2 className="font-script text-3xl md:text-4xl mb-2 text-pink-700">Akad Nikah</h2>
           <div className="grid grid-cols-1 gap-4 md:gap-6 max-w-md mx-auto md:max-w-xl">

@@ -83,7 +83,7 @@ function App() {
   return (
     <div ref={containerRef} className={"snap-container" + (started ? "" : " locked")}>
       <PetalsCanvas />
-      {D.music && <audio ref={audioRef} src={D.music} loop onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} />}
+      {D.music && <audio ref={audioRef} src={D.music} loop preload="metadata" onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} />}
       {started && D.music && (
         <button
           onClick={toggleMusic}
